@@ -4,6 +4,12 @@ A product-manager practice repository combining public sample review analysis, S
 
 Product conclusions are labeled as observations or hypotheses until validated with real users and instrumented events.
 
+The SQL design is portable to [DuckDB](https://github.com/duckdb/duckdb), but the local command uses SQLite so an interviewer can run it without installing a database server.
+
+Mother-product link: the teardown uses AI Research Digest as the product case and turns evidence friction into testable PRD and instrumentation hypotheses.
+
+Additional practice evidence: `drills/questions.md`, `docs/three_prds.md`, `docs/instrumentation.md`, and `docs/prototype.html`.
+
 ## Run
 
 ```powershell
