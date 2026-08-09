@@ -1,0 +1,3 @@
+review_id,user_id,created_at,rating,source,theme,review_text,active_week_2,import_source,normalization_status,data_status
+store-001,anonymous_public_row_1,2026-06-20,4,app_store_public_export,unclassified,The source links are useful but export is hard to find.,TODO: unavailable in public review export,app_store_public_export,RAW_IMPORT_REVIEW_REQUIRED,PUBLIC SAMPLE DATA / HUMAN LICENSE CHECK REQUIRED
+store-002,anonymous_public_row_2,2026-06-21,2,app_store_public_export,unclassified,I cannot tell which evidence supports the answer.,TODO: unavailable in public review export,app_store_public_export,RAW_IMPORT_REVIEW_REQUIRED,PUBLIC SAMPLE DATA / HUMAN LICENSE CHECK REQUIRED

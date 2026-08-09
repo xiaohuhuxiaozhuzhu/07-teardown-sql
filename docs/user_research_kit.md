@@ -15,6 +15,8 @@ Use `data/sample/usage_diary_template.csv` for a single participant or a consent
 
 Ask permission before recording. Keep a separate consent log outside the public repository. Code each answer into `trust`, `export`, `workflow`, `citation`, `translation`, `price`, or `churn_signal`, then distinguish observation from hypothesis.
 
+Public review exports may omit `user_id`, `theme`, or behavioral fields. `scripts/import_public_reviews.py` assigns an anonymous row key and marks those fields `TODO`; a human must map the raw import before running retention or activation SQL.
+
 ## Churn interview prompts
 
 - What changed before you stopped returning?
