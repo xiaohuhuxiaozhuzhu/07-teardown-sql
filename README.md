@@ -12,6 +12,7 @@ Additional practice evidence: `drills/questions.md`, `docs/three_prds.md`, `docs
 User research and experiment contracts: `docs/user_research_kit.md`, `docs/strategy_map.md`, `docs/experiment_design.md`, and `data/sample/usage_diary_template.csv`.
 PM case pack: `data/sample/pm_case_pack.json`, `docs/sql-pm-case-pack.md`, and `output/pm_case_pack_report.md`.
 SQL practice log: `data/sample/sql_practice_log.csv`, `docs/sql-practice-log.md`, and `output/sql_practice_log_report.md`.
+SQL practice cockpit: `app/sql_practice_cockpit.html`, `scripts/render_sql_practice_cockpit.py`, `scripts/validate_sql_practice_cockpit.py`, and `output/sql_practice_cockpit_report.md`.
 
 Product case study: `docs/case-study.md`.
 
@@ -30,9 +31,12 @@ py -3 scripts/experiment_readiness.py --input data/sample/experiment_events.csv 
 py -3 scripts/validate_pm_case_pack.py --input data/sample/pm_case_pack.json --output output/pm_case_pack_report.md
 py -3 scripts/create_sql_practice_log.py --questions drills/questions.md --answers drills/answers --output data/sample/sql_practice_log.csv
 py -3 scripts/validate_sql_practice_log.py --questions drills/questions.md --log data/sample/sql_practice_log.csv --output output/sql_practice_log_report.md
+py -3 scripts/render_sql_practice_cockpit.py --questions drills/questions.md --log data/sample/sql_practice_log.csv --output output/sql_practice_cockpit.html
+py -3 scripts/validate_sql_practice_cockpit.py --log data/sample/sql_practice_log.csv --html output/sql_practice_cockpit.html --output output/sql_practice_cockpit_report.md
 ```
 
 `docs/sql_submission_protocol.md` and `output/drill_coverage.md` keep the candidate's independent SQL practice separate from the small reference-answer set.
 `output/experiment_readiness.md` applies the sample-size and guardrail contract before any variant is described as a winner.
 `docs/sql-pm-case-pack.md` turns six SQL observations into separate hypotheses, decisions, metric contracts, and evidence links; the cases remain synthetic/public-sample practice until the candidate adds verified evidence.
 `docs/sql-practice-log.md` keeps independent SQL practice separate from reference answers and requires a personal observation/decision before a row can be marked `CHECKED`.
+`output/sql_practice_cockpit.html` is a static, local-first practice surface. It can save drafts in browser storage and download a candidate SQL file, but it does not load reference SQL or change the practice log. Use the existing checker from PowerShell after downloading a candidate file.
