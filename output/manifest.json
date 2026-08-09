@@ -1,6 +1,6 @@
 {
   "project": "07-teardown-sql",
-  "generated_at": "2026-08-09T07:19:58.001596+00:00",
+  "generated_at": "2026-08-09T08:03:02.693436+00:00",
   "input_version": "working-tree fixture snapshot",
   "data_status": "PUBLIC SAMPLE DATA / SYNTHETIC DEMO DATA; verify before external use",
   "files": [
@@ -13,6 +13,11 @@
       "path": "output/drill_coverage.md",
       "bytes": 3157,
       "sha256": "47c32783026954225434e901c986539709cbeb5145381950aeb54f8cac0ce4e4"
+    },
+    {
+      "path": "output/experiment_readiness.md",
+      "bytes": 1250,
+      "sha256": "0adf735bdffb4b258e3e546decaa43b1c90fe85ae4eeb74a52dc2cb040262b28"
     },
     {
       "path": "output/teardown_metrics.md",

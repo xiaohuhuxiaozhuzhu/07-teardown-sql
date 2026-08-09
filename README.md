@@ -24,6 +24,8 @@ py -3 scripts/check_answer.py --candidate drills/answers/q34.sql --reference dri
 py -3 scripts/check_answer.py --candidate drills/answers/q39.sql --reference drills/reference/q39.sql
 py -3 scripts/import_public_reviews.py --input data/sample/reviews.csv --source public_sample --output data/normalized/public_reviews.csv
 py -3 scripts/coverage_report.py --output output/drill_coverage.md
+py -3 scripts/experiment_readiness.py --input data/sample/experiment_events.csv --output output/experiment_readiness.md
 ```
 
 `docs/sql_submission_protocol.md` and `output/drill_coverage.md` keep the candidate's independent SQL practice separate from the small reference-answer set.
+`output/experiment_readiness.md` applies the sample-size and guardrail contract before any variant is described as a winner.
