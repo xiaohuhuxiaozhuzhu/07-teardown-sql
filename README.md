@@ -10,6 +10,7 @@ Mother-product link: the teardown uses AI Research Digest as the product case an
 
 Additional practice evidence: `drills/questions.md`, `docs/three_prds.md`, `docs/instrumentation.md`, and `docs/prototype.html`.
 User research and experiment contracts: `docs/user_research_kit.md`, `docs/strategy_map.md`, `docs/experiment_design.md`, and `data/sample/usage_diary_template.csv`.
+PM case pack: `data/sample/pm_case_pack.json`, `docs/sql-pm-case-pack.md`, and `output/pm_case_pack_report.md`.
 
 Product case study: `docs/case-study.md`.
 
@@ -25,7 +26,9 @@ py -3 scripts/check_answer.py --candidate drills/answers/q39.sql --reference dri
 py -3 scripts/import_public_reviews.py --input data/sample/reviews.csv --source public_sample --output data/normalized/public_reviews.csv
 py -3 scripts/coverage_report.py --output output/drill_coverage.md
 py -3 scripts/experiment_readiness.py --input data/sample/experiment_events.csv --output output/experiment_readiness.md
+py -3 scripts/validate_pm_case_pack.py --input data/sample/pm_case_pack.json --output output/pm_case_pack_report.md
 ```
 
 `docs/sql_submission_protocol.md` and `output/drill_coverage.md` keep the candidate's independent SQL practice separate from the small reference-answer set.
 `output/experiment_readiness.md` applies the sample-size and guardrail contract before any variant is described as a winner.
+`docs/sql-pm-case-pack.md` turns six SQL observations into separate hypotheses, decisions, metric contracts, and evidence links; the cases remain synthetic/public-sample practice until the candidate adds verified evidence.

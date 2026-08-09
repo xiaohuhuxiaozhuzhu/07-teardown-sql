@@ -1,0 +1,62 @@
+[
+  {
+    "id": "sql-pm-01",
+    "interview_question": "How did you turn review text into a product problem?",
+    "observation": "Public sample reviews repeatedly separate trust, citation, export, and workflow friction as different themes.",
+    "hypothesis": "Showing source status and limitation earlier may reduce ambiguity for a researcher deciding whether to reuse a brief.",
+    "decision": "Prioritize an evidence-first panel hypothesis before adding account or payment features.",
+    "metric_contract": "Track digest_open, source_open, limitation_expand, and task completion time with a defined denominator.",
+    "evidence_refs": ["data/sample/reviews.csv", "docs/product_teardown.md", "docs/prd.md"],
+    "data_status": "PUBLIC SAMPLE DATA / VERIFY BEFORE CLAIM"
+  },
+  {
+    "id": "sql-pm-02",
+    "interview_question": "How would you diagnose a funnel drop without guessing?",
+    "observation": "The sample event chain separates digest open, source open, limitation review, and export rather than treating export as the only action.",
+    "hypothesis": "A drop between digest open and source open may indicate provenance visibility friction rather than weak content demand.",
+    "decision": "Instrument the handoff and moderate the task before changing acquisition or claiming a conversion problem.",
+    "metric_contract": "Define eligible exposures, event order, time window, and missing-event handling before comparing variants.",
+    "evidence_refs": ["data/sample/events.csv", "docs/instrumentation.md", "drills/questions.md"],
+    "data_status": "PUBLIC SAMPLE DATA / VERIFY BEFORE CLAIM"
+  },
+  {
+    "id": "sql-pm-03",
+    "interview_question": "How do cohorts change the product decision?",
+    "observation": "The schema supports user-level event dates and an active week-two field, allowing return behavior to be separated from first-session activity.",
+    "hypothesis": "A feature that increases first-session export but lowers return behavior may damage the recurring research workflow.",
+    "decision": "Use cohort and guardrail views together before prioritizing a fast export shortcut.",
+    "metric_contract": "Declare cohort start, return window, inclusion rule, and denominator; do not infer retention from a fixture.",
+    "evidence_refs": ["data/sample/schema.sql", "data/sample/reviews.csv", "docs/experiment_design.md"],
+    "data_status": "PUBLIC SAMPLE DATA / VERIFY BEFORE CLAIM"
+  },
+  {
+    "id": "sql-pm-04",
+    "interview_question": "When would you refuse to call an A/B winner?",
+    "observation": "The experiment readiness report blocks a winner claim when eligible exposure is below the planning gate or guardrails are incomplete.",
+    "hypothesis": "Waiting for a complete observation window is safer than shipping a variant based on a small sample fluctuation.",
+    "decision": "Keep the result in learning status, collect more eligible exposures, and review qualitative notes before a rollout decision.",
+    "metric_contract": "Record exposure uniqueness, observation period, primary metric, guardrails, and power-analysis owner.",
+    "evidence_refs": ["data/sample/experiment_events.csv", "scripts/experiment_readiness.py", "output/experiment_readiness.md"],
+    "data_status": "PUBLIC SAMPLE DATA / VERIFY BEFORE CLAIM"
+  },
+  {
+    "id": "sql-pm-05",
+    "interview_question": "How does a changelog affect analysis?",
+    "observation": "Version and module changes create possible breaks in event definitions and user behavior, so a metric needs a release context.",
+    "hypothesis": "A change in export behavior may be a schema or copy effect rather than a user preference shift.",
+    "decision": "Join experiment and review analysis to the changelog before attributing movement to a feature.",
+    "metric_contract": "Keep version, effective date, module, source URL, and data status with each release record.",
+    "evidence_refs": ["data/sample/changelog.csv", "docs/strategy_map.md", "docs/schema.md"],
+    "data_status": "PUBLIC SAMPLE DATA / VERIFY BEFORE CLAIM"
+  },
+  {
+    "id": "sql-pm-06",
+    "interview_question": "How do you turn a query into a bounded PRD?",
+    "observation": "The proposed PRDs connect an evidence field, an event contract, a guardrail, and a moderated task rather than claiming a shipped feature.",
+    "hypothesis": "A small evidence-first panel experiment can test the trust hypothesis before broader account or subscription work.",
+    "decision": "Write the smallest reversible PRD with explicit non-goals, owner, acceptance criteria, and next experiment.",
+    "metric_contract": "Link each acceptance event to a schema field and preserve the observation as sample or verified data.",
+    "evidence_refs": ["docs/three_prds.md", "docs/prd.md", "docs/prototype.html"],
+    "data_status": "PUBLIC SAMPLE DATA / VERIFY BEFORE CLAIM"
+  }
+]
