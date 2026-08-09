@@ -1,6 +1,6 @@
 {
   "project": "07-teardown-sql",
-  "generated_at": "2026-08-09T08:32:28.560925+00:00",
+  "generated_at": "2026-08-09T12:50:12.301644+00:00",
   "input_version": "working-tree fixture snapshot",
   "data_status": "PUBLIC SAMPLE DATA / SYNTHETIC DEMO DATA; verify before external use",
   "files": [
@@ -18,6 +18,16 @@
       "path": "output/experiment_readiness.md",
       "bytes": 1250,
       "sha256": "0adf735bdffb4b258e3e546decaa43b1c90fe85ae4eeb74a52dc2cb040262b28"
+    },
+    {
+      "path": "output/pm_case_pack_report.md",
+      "bytes": 518,
+      "sha256": "1e7ab43daa12caff11a503f9c7381ed91616486fbd2c1d334b328310df63fc5f"
+    },
+    {
+      "path": "output/sql_practice_log_report.md",
+      "bytes": 538,
+      "sha256": "8d8a91239cd042f5b4affc60947b9b8268befe57633b91318d0ed04e3ae10f5f"
     },
     {
       "path": "output/teardown_metrics.md",
