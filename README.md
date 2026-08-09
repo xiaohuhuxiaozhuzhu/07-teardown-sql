@@ -9,6 +9,7 @@ The SQL design is portable to [DuckDB](https://github.com/duckdb/duckdb), but th
 Mother-product link: the teardown uses AI Research Digest as the product case and turns evidence friction into testable PRD and instrumentation hypotheses.
 
 Additional practice evidence: `drills/questions.md`, `docs/three_prds.md`, `docs/instrumentation.md`, and `docs/prototype.html`.
+User research and experiment contracts: `docs/user_research_kit.md`, `docs/strategy_map.md`, `docs/experiment_design.md`, and `data/sample/usage_diary_template.csv`.
 
 Product case study: `docs/case-study.md`.
 
@@ -21,4 +22,5 @@ py -3 scripts/check_answer.py --candidate drills/answers/q01.sql --reference dri
 py -3 scripts/check_answer.py --candidate drills/answers/q31.sql --reference drills/reference/q31.sql
 py -3 scripts/check_answer.py --candidate drills/answers/q34.sql --reference drills/reference/q34.sql
 py -3 scripts/check_answer.py --candidate drills/answers/q39.sql --reference drills/reference/q39.sql
+py -3 scripts/import_public_reviews.py --input data/sample/reviews.csv --source public_sample --output data/normalized/public_reviews.csv
 ```

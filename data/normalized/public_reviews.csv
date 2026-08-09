@@ -1,0 +1,13 @@
+review_id,user_id,created_at,rating,source,theme,review_text,active_week_2,import_source,data_status
+r001,u01,2026-06-01,5,public_sample,discovery,Search suggestions helped me find relevant papers,1,public_sample,PUBLIC SAMPLE DATA / HUMAN LICENSE CHECK REQUIRED
+r002,u02,2026-06-02,4,public_sample,discovery,The topic filters are useful but could be clearer,1,public_sample,PUBLIC SAMPLE DATA / HUMAN LICENSE CHECK REQUIRED
+r003,u03,2026-06-03,2,public_sample,trust,I cannot tell which claims are sourced,0,public_sample,PUBLIC SAMPLE DATA / HUMAN LICENSE CHECK REQUIRED
+r004,u04,2026-06-03,3,public_sample,trust,Good summaries but I need better citation context,1,public_sample,PUBLIC SAMPLE DATA / HUMAN LICENSE CHECK REQUIRED
+r005,u05,2026-06-04,5,public_sample,workflow,The digest saves time during weekly review,1,public_sample,PUBLIC SAMPLE DATA / HUMAN LICENSE CHECK REQUIRED
+r006,u06,2026-06-05,2,public_sample,workflow,Exporting notes is too manual,0,public_sample,PUBLIC SAMPLE DATA / HUMAN LICENSE CHECK REQUIRED
+r007,u07,2026-06-05,4,public_sample,bilingual,English output is clear and Chinese labels need parity,1,public_sample,PUBLIC SAMPLE DATA / HUMAN LICENSE CHECK REQUIRED
+r008,u08,2026-06-06,1,public_sample,trust,A result was presented without a source link,0,public_sample,PUBLIC SAMPLE DATA / HUMAN LICENSE CHECK REQUIRED
+r009,u09,2026-06-07,5,public_sample,workflow,I return every week to scan the new digest,1,public_sample,PUBLIC SAMPLE DATA / HUMAN LICENSE CHECK REQUIRED
+r010,u10,2026-06-08,3,public_sample,discovery,More filters would help me narrow a large set,0,public_sample,PUBLIC SAMPLE DATA / HUMAN LICENSE CHECK REQUIRED
+r011,u11,2026-06-09,4,public_sample,bilingual,The translated finding keeps the main caveat,1,public_sample,PUBLIC SAMPLE DATA / HUMAN LICENSE CHECK REQUIRED
+r012,u12,2026-06-10,2,public_sample,trust,The limitation section is easy to miss,0,public_sample,PUBLIC SAMPLE DATA / HUMAN LICENSE CHECK REQUIRED
