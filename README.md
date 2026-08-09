@@ -16,5 +16,6 @@ Product case study: `docs/case-study.md`.
 
 ```powershell
 py -3 scripts/run_queries.py --input data/sample/reviews.csv --output output/teardown_metrics.md
+py -3 scripts/load_duckdb.py --dry-run
 py -3 scripts/check_answer.py --candidate drills/answers/q01.sql --reference drills/reference/q01.sql
 ```
