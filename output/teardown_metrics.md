@@ -39,6 +39,22 @@
 | --- | --- | --- | --- |
 | 2026-06 | 12 | 11 | 0.917 |
 
+## variant_conversion
+
+| variant | exposed_users | converted_users | conversion_rate |
+| --- | --- | --- | --- |
+| A | 3 | 2 | 0.667 |
+| B | 4 | 1 | 0.25 |
+
+## changelog_timeline
+
+| product | release_month | version | change_type | module |
+| --- | --- | --- | --- | --- |
+| AI Research Digest | 2026-05 | 0.2.0 | added | source panel |
+| AI Research Digest | 2026-05 | 0.2.1 | improved | bilingual labels |
+| AI Research Digest | 2026-06 | 0.3.0 | added | compare view |
+| AI Research Digest | 2026-06 | 0.3.1 | changed | quality gate |
+
 ## Interpretation
 
 - Observation: trust has the lowest sample rating and the highest concentration of blocking feedback.

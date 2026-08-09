@@ -1,0 +1,5 @@
+change_id,product,released_at,version,change_type,module,source_url,data_status
+c001,AI Research Digest,2026-05-12T00:00:00Z,0.2.0,added,source panel,https://example.com/public-sample,PUBLIC SAMPLE DATA
+c002,AI Research Digest,2026-05-19T00:00:00Z,0.2.1,improved,bilingual labels,https://example.com/public-sample,PUBLIC SAMPLE DATA
+c003,AI Research Digest,2026-06-02T00:00:00Z,0.3.0,added,compare view,https://example.com/public-sample,PUBLIC SAMPLE DATA
+c004,AI Research Digest,2026-06-16T00:00:00Z,0.3.1,changed,quality gate,https://example.com/public-sample,PUBLIC SAMPLE DATA

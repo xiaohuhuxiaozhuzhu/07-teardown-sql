@@ -32,6 +32,17 @@ QUERIES = {
         SELECT cohort_month, COUNT(*) AS signups, COUNT(active.user_id) AS active_users, ROUND(CAST(COUNT(active.user_id) AS REAL) / COUNT(*), 3) AS active_rate
         FROM signups LEFT JOIN active USING (user_id) GROUP BY cohort_month ORDER BY cohort_month
     """,
+    "variant_conversion": """
+        SELECT variant, COUNT(DISTINCT CASE WHEN event_name = 'exposure' THEN user_id END) AS exposed_users,
+               COUNT(DISTINCT CASE WHEN event_name = 'export_click' THEN user_id END) AS converted_users,
+               ROUND(CAST(COUNT(DISTINCT CASE WHEN event_name = 'export_click' THEN user_id END) AS REAL) /
+                     NULLIF(COUNT(DISTINCT CASE WHEN event_name = 'exposure' THEN user_id END), 0), 3) AS conversion_rate
+        FROM experiment_events GROUP BY variant ORDER BY variant
+    """,
+    "changelog_timeline": """
+        SELECT product, strftime('%Y-%m', released_at) AS release_month, version, change_type, module
+        FROM changelog ORDER BY released_at, version
+    """,
 }
 
 
@@ -47,6 +58,14 @@ def load(conn: sqlite3.Connection, path: Path) -> None:
     if events_path.exists():
         with events_path.open(encoding="utf-8", newline="") as handle:
             conn.executemany("INSERT INTO events VALUES (:event_id, :user_id, :event_name, :event_at, :source, :variant)", csv.DictReader(handle))
+    changelog_path = path.parent / "changelog.csv"
+    if changelog_path.exists():
+        with changelog_path.open(encoding="utf-8", newline="") as handle:
+            conn.executemany("INSERT INTO changelog VALUES (:change_id, :product, :released_at, :version, :change_type, :module, :source_url, :data_status)", csv.DictReader(handle))
+    experiment_path = path.parent / "experiment_events.csv"
+    if experiment_path.exists():
+        with experiment_path.open(encoding="utf-8", newline="") as handle:
+            conn.executemany("INSERT INTO experiment_events VALUES (:event_id, :user_id, :variant, :event_name, :event_at, :data_status)", csv.DictReader(handle))
 
 
 def table(headers: list[str], rows: list[tuple]) -> list[str]:
@@ -74,6 +93,10 @@ def main() -> None:
             report += table(["event_name", "users"], rows)
         elif name == "cohort_retention":
             report += table(["cohort_month", "signups", "active_users", "active_rate"], rows)
+        elif name == "variant_conversion":
+            report += table(["variant", "exposed_users", "converted_users", "conversion_rate"], rows)
+        elif name == "changelog_timeline":
+            report += table(["product", "release_month", "version", "change_type", "module"], rows)
         else:
             report += table(["month", "reviews", "avg_rating", "active_proxy"], rows)
         report.append("")

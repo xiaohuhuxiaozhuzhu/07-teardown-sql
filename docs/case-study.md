@@ -14,6 +14,8 @@ Connect review themes, event funnel, cohort retention, RICE prioritization, PRDs
 - Funnel, cohort, taxonomy, and changelog SQL templates.
 - 40-question drill list and result-set checker.
 - Three PRD proposals and a small HTML prototype.
+- SQLite/DuckDB-compatible `changelog` and experiment-event tables with sample imports.
+- Reference/checker coverage for funnel, variant-conversion, and changelog questions.
 
 Sample outputs are not product KPIs and do not replace interviews or real event data.
 

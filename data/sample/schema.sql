@@ -17,3 +17,23 @@ CREATE TABLE IF NOT EXISTS events (
   source TEXT NOT NULL,
   variant TEXT
 );
+
+CREATE TABLE IF NOT EXISTS changelog (
+  change_id TEXT PRIMARY KEY,
+  product TEXT NOT NULL,
+  released_at TEXT NOT NULL,
+  version TEXT NOT NULL,
+  change_type TEXT NOT NULL,
+  module TEXT NOT NULL,
+  source_url TEXT NOT NULL,
+  data_status TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS experiment_events (
+  event_id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  variant TEXT NOT NULL,
+  event_name TEXT NOT NULL,
+  event_at TEXT NOT NULL,
+  data_status TEXT NOT NULL
+);

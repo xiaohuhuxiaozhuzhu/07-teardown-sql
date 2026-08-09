@@ -1,5 +1,7 @@
 # SQL Drill Specification (40 questions)
 
+> All rows are `PUBLIC SAMPLE DATA`. Practice categories: Q01-Q10 aggregation, Q11-Q20 joins and text, Q21-Q30 windows and cohorts, Q31-Q34 event funnels and experiments, Q35-Q40 taxonomy, feedback, and changelog analysis.
+
 All questions use the local `reviews` schema and are practice prompts. Answers should be written and checked against DuckDB or SQLite before being described as completed work.
 
 1. Count all reviews.

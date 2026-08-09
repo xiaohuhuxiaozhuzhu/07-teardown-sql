@@ -14,6 +14,14 @@ def load(conn: sqlite3.Connection, reviews: Path, events: Path | None) -> None:
     if events and events.exists():
         with events.open(encoding="utf-8", newline="") as handle:
             conn.executemany("INSERT INTO events VALUES (:event_id, :user_id, :event_name, :event_at, :source, :variant)", csv.DictReader(handle))
+    changelog = reviews.parent / "changelog.csv"
+    if changelog.exists():
+        with changelog.open(encoding="utf-8", newline="") as handle:
+            conn.executemany("INSERT INTO changelog VALUES (:change_id, :product, :released_at, :version, :change_type, :module, :source_url, :data_status)", csv.DictReader(handle))
+    experiment_events = reviews.parent / "experiment_events.csv"
+    if experiment_events.exists():
+        with experiment_events.open(encoding="utf-8", newline="") as handle:
+            conn.executemany("INSERT INTO experiment_events VALUES (:event_id, :user_id, :variant, :event_name, :event_at, :data_status)", csv.DictReader(handle))
 
 
 def main() -> None:

@@ -18,4 +18,7 @@ Product case study: `docs/case-study.md`.
 py -3 scripts/run_queries.py --input data/sample/reviews.csv --output output/teardown_metrics.md
 py -3 scripts/load_duckdb.py --dry-run
 py -3 scripts/check_answer.py --candidate drills/answers/q01.sql --reference drills/reference/q01.sql
+py -3 scripts/check_answer.py --candidate drills/answers/q31.sql --reference drills/reference/q31.sql
+py -3 scripts/check_answer.py --candidate drills/answers/q34.sql --reference drills/reference/q34.sql
+py -3 scripts/check_answer.py --candidate drills/answers/q39.sql --reference drills/reference/q39.sql
 ```
