@@ -23,4 +23,7 @@ py -3 scripts/check_answer.py --candidate drills/answers/q31.sql --reference dri
 py -3 scripts/check_answer.py --candidate drills/answers/q34.sql --reference drills/reference/q34.sql
 py -3 scripts/check_answer.py --candidate drills/answers/q39.sql --reference drills/reference/q39.sql
 py -3 scripts/import_public_reviews.py --input data/sample/reviews.csv --source public_sample --output data/normalized/public_reviews.csv
+py -3 scripts/coverage_report.py --output output/drill_coverage.md
 ```
+
+`docs/sql_submission_protocol.md` and `output/drill_coverage.md` keep the candidate's independent SQL practice separate from the small reference-answer set.
