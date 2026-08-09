@@ -16,6 +16,7 @@ Connect review themes, event funnel, cohort retention, RICE prioritization, PRDs
 - Three PRD proposals and a small HTML prototype.
 - SQLite/DuckDB-compatible `changelog` and experiment-event tables with sample imports.
 - Reference/checker coverage for funnel, variant-conversion, and changelog questions.
+- 14-day usage diary, interview/churn coding kit, strategy map, experiment contract, and offline public-review importer.
 
 Sample outputs are not product KPIs and do not replace interviews or real event data.
 
