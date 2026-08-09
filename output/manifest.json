@@ -1,0 +1,24 @@
+{
+  "project": "07-teardown-sql",
+  "generated_at": "2026-08-09T04:56:04.658964+00:00",
+  "input_version": "working-tree fixture snapshot",
+  "data_status": "PUBLIC SAMPLE DATA / SYNTHETIC DEMO DATA; verify before external use",
+  "files": [
+    {
+      "path": "output/.gitkeep",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "output/teardown_metrics.md",
+      "bytes": 1785,
+      "sha256": "d2b4c347f7212eb3c70fc8dc2f7f468a8db958552e3df808abaff9cef3d8fbef"
+    }
+  ],
+  "verification_commands": [
+    "py -3 scripts/run_queries.py",
+    "py -3 scripts/load_duckdb.py --dry-run",
+    "py -3 scripts/check_answer.py"
+  ],
+  "real_data_boundary": "No traffic, user, retention, conversion, platform, legal, or evaluation production result is inferred."
+}
