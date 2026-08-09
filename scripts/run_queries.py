@@ -22,6 +22,16 @@ QUERIES = {
                ROUND(AVG(rating), 2) AS avg_rating, ROUND(AVG(active_week_2), 2) AS active_proxy
         FROM reviews GROUP BY month ORDER BY month
     """,
+    "funnel": """
+        SELECT event_name, COUNT(DISTINCT user_id) AS users
+        FROM events WHERE event_name IN ('signup', 'digest_open', 'source_open', 'digest_saved')
+        GROUP BY event_name ORDER BY CASE event_name WHEN 'signup' THEN 1 WHEN 'digest_open' THEN 2 WHEN 'source_open' THEN 3 ELSE 4 END
+    """,
+    "cohort_retention": """
+        WITH signups AS (SELECT user_id, substr(event_at, 1, 7) AS cohort_month FROM events WHERE event_name = 'signup'), active AS (SELECT DISTINCT user_id FROM events WHERE event_name = 'digest_open')
+        SELECT cohort_month, COUNT(*) AS signups, COUNT(active.user_id) AS active_users, ROUND(CAST(COUNT(active.user_id) AS REAL) / COUNT(*), 3) AS active_rate
+        FROM signups LEFT JOIN active USING (user_id) GROUP BY cohort_month ORDER BY cohort_month
+    """,
 }
 
 
@@ -33,6 +43,10 @@ def load(conn: sqlite3.Connection, path: Path) -> None:
         "INSERT INTO reviews VALUES (:review_id, :user_id, :created_at, :rating, :source, :theme, :review_text, :active_week_2)",
         rows,
     )
+    events_path = path.parent / "events.csv"
+    if events_path.exists():
+        with events_path.open(encoding="utf-8", newline="") as handle:
+            conn.executemany("INSERT INTO events VALUES (:event_id, :user_id, :event_name, :event_at, :source, :variant)", csv.DictReader(handle))
 
 
 def table(headers: list[str], rows: list[tuple]) -> list[str]:
@@ -56,6 +70,10 @@ def main() -> None:
             report += table(["theme", "reviews", "avg_rating", "week_2_active_proxy"], rows)
         elif name == "negative_share":
             report += table(["theme", "negative_reviews"], rows)
+        elif name == "funnel":
+            report += table(["event_name", "users"], rows)
+        elif name == "cohort_retention":
+            report += table(["cohort_month", "signups", "active_users", "active_rate"], rows)
         else:
             report += table(["month", "reviews", "avg_rating", "active_proxy"], rows)
         report.append("")

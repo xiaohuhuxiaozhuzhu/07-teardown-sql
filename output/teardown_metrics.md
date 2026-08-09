@@ -24,6 +24,21 @@
 | --- | --- | --- | --- |
 | 2026-06 | 12 | 3.33 | 0.58 |
 
+## funnel
+
+| event_name | users |
+| --- | --- |
+| signup | 12 |
+| digest_open | 11 |
+| source_open | 2 |
+| digest_saved | 2 |
+
+## cohort_retention
+
+| cohort_month | signups | active_users | active_rate |
+| --- | --- | --- | --- |
+| 2026-06 | 12 | 11 | 0.917 |
+
 ## Interpretation
 
 - Observation: trust has the lowest sample rating and the highest concentration of blocking feedback.

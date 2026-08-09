@@ -10,8 +10,11 @@ Mother-product link: the teardown uses AI Research Digest as the product case an
 
 Additional practice evidence: `drills/questions.md`, `docs/three_prds.md`, `docs/instrumentation.md`, and `docs/prototype.html`.
 
+Product case study: `docs/case-study.md`.
+
 ## Run
 
 ```powershell
 py -3 scripts/run_queries.py --input data/sample/reviews.csv --output output/teardown_metrics.md
+py -3 scripts/check_answer.py --candidate drills/answers/q01.sql --reference drills/reference/q01.sql
 ```
