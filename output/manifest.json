@@ -1,6 +1,6 @@
 {
   "project": "07-teardown-sql",
-  "generated_at": "2026-08-10T01:02:47.934426+00:00",
+  "generated_at": "2026-08-10T02:09:06.838074+00:00",
   "input_version": "working-tree fixture snapshot",
   "data_status": "PUBLIC SAMPLE DATA / SYNTHETIC DEMO DATA; verify before external use",
   "files": [
@@ -23,6 +23,11 @@
       "path": "output/pm_case_pack_report.md",
       "bytes": 518,
       "sha256": "1e7ab43daa12caff11a503f9c7381ed91616486fbd2c1d334b328310df63fc5f"
+    },
+    {
+      "path": "output/pm_case_review_workspace_report.md",
+      "bytes": 598,
+      "sha256": "5d2164b8789cf17d63d68dcf42c4fccdd2e138c85df2cb226d1ab655d10b1e9c"
     },
     {
       "path": "output/sql_practice_cockpit.html",
@@ -54,6 +59,9 @@
     "py -3 scripts/run_queries.py",
     "py -3 scripts/load_duckdb.py --dry-run",
     "py -3 scripts/check_answer.py",
+    "py -3 scripts/validate_pm_case_pack.py",
+    "py -3 scripts/render_pm_case_review_workspace.py",
+    "py -3 scripts/validate_pm_case_review_workspace.py",
     "py -3 scripts/render_usage_diary_workspace.py",
     "py -3 scripts/validate_usage_diary_workspace.py"
   ],

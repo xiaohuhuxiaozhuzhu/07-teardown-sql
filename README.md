@@ -14,6 +14,7 @@ PM case pack: `data/sample/pm_case_pack.json`, `docs/sql-pm-case-pack.md`, and `
 SQL practice log: `data/sample/sql_practice_log.csv`, `docs/sql-practice-log.md`, and `output/sql_practice_log_report.md`.
 SQL practice cockpit: `app/sql_practice_cockpit.html`, `scripts/render_sql_practice_cockpit.py`, `scripts/validate_sql_practice_cockpit.py`, and `output/sql_practice_cockpit_report.md`.
 14-day usage diary workspace: `app/usage_diary_workspace.html`, `scripts/render_usage_diary_workspace.py`, `scripts/validate_usage_diary_workspace.py`, and `output/usage_diary_workspace_report.md` provide a local-only interface for the existing 14-day task template.
+SQL-to-PRD case review workspace: `app/pm_case_review_workspace.html`, `scripts/render_pm_case_review_workspace.py`, `scripts/validate_pm_case_review_workspace.py`, and `output/pm_case_review_workspace_report.md` provide six browser-local case cards. Formal case-pack fields stay read-only; personal SQL, checker notes, product reasoning, trade-offs, evidence location, and next validation remain candidate-owned.
 
 Product case study: `docs/case-study.md`.
 
@@ -30,6 +31,8 @@ py -3 scripts/import_public_reviews.py --input data/sample/reviews.csv --source 
 py -3 scripts/coverage_report.py --output output/drill_coverage.md
 py -3 scripts/experiment_readiness.py --input data/sample/experiment_events.csv --output output/experiment_readiness.md
 py -3 scripts/validate_pm_case_pack.py --input data/sample/pm_case_pack.json --output output/pm_case_pack_report.md
+py -3 scripts/render_pm_case_review_workspace.py --input data/sample/pm_case_pack.json --output app/pm_case_review_workspace.html
+py -3 scripts/validate_pm_case_review_workspace.py --html app/pm_case_review_workspace.html --input data/sample/pm_case_pack.json --output output/pm_case_review_workspace_report.md
 py -3 scripts/create_sql_practice_log.py --questions drills/questions.md --answers drills/answers --output data/sample/sql_practice_log.csv
 py -3 scripts/validate_sql_practice_log.py --questions drills/questions.md --log data/sample/sql_practice_log.csv --output output/sql_practice_log_report.md
 py -3 scripts/render_sql_practice_cockpit.py --questions drills/questions.md --log data/sample/sql_practice_log.csv --output output/sql_practice_cockpit.html
