@@ -16,6 +16,7 @@ SQL practice log: `data/sample/sql_practice_log.csv`, `docs/sql-practice-log.md`
 SQL practice cockpit: `app/sql_practice_cockpit.html`, `scripts/render_sql_practice_cockpit.py`, `scripts/validate_sql_practice_cockpit.py`, and `output/sql_practice_cockpit_report.md`.
 14-day usage diary workspace: `app/usage_diary_workspace.html`, `scripts/render_usage_diary_workspace.py`, `scripts/validate_usage_diary_workspace.py`, and `output/usage_diary_workspace_report.md` provide a local-only interface for the existing 14-day task template.
 SQL-to-PRD case review workspace: `app/pm_case_review_workspace.html`, `scripts/render_pm_case_review_workspace.py`, `scripts/validate_pm_case_review_workspace.py`, and `output/pm_case_review_workspace_report.md` provide six browser-local case cards. Formal case-pack fields stay read-only; personal SQL, checker notes, product reasoning, trade-offs, evidence location, and next validation remain candidate-owned.
+PM evidence readiness: `scripts/render_pm_evidence_readiness.py`, `docs/pm-evidence-readiness.md`, and `output/pm_evidence_readiness.md` connect the six case narratives to the SQL practice log and 14-day diary, keeping personal-answer and usage gates explicit.
 
 Product case study: `docs/case-study.md`.
 
