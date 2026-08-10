@@ -1,6 +1,6 @@
 {
   "project": "07-teardown-sql",
-  "generated_at": "2026-08-09T14:00:56.689112+00:00",
+  "generated_at": "2026-08-10T01:02:47.934426+00:00",
   "input_version": "working-tree fixture snapshot",
   "data_status": "PUBLIC SAMPLE DATA / SYNTHETIC DEMO DATA; verify before external use",
   "files": [
@@ -43,12 +43,19 @@
       "path": "output/teardown_metrics.md",
       "bytes": 1785,
       "sha256": "d2b4c347f7212eb3c70fc8dc2f7f468a8db958552e3df808abaff9cef3d8fbef"
+    },
+    {
+      "path": "output/usage_diary_workspace_report.md",
+      "bytes": 496,
+      "sha256": "e5f58076e2d85c896ad02dd696529c5a9b5cda257cfad466ffdbea22eee88baf"
     }
   ],
   "verification_commands": [
     "py -3 scripts/run_queries.py",
     "py -3 scripts/load_duckdb.py --dry-run",
-    "py -3 scripts/check_answer.py"
+    "py -3 scripts/check_answer.py",
+    "py -3 scripts/render_usage_diary_workspace.py",
+    "py -3 scripts/validate_usage_diary_workspace.py"
   ],
   "real_data_boundary": "No traffic, user, retention, conversion, platform, legal, or evaluation production result is inferred."
 }
