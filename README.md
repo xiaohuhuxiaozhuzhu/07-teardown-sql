@@ -11,6 +11,7 @@ Mother-product link: the teardown uses AI Research Digest as the product case an
 Additional practice evidence: `drills/questions.md`, `docs/three_prds.md`, `docs/instrumentation.md`, and `docs/prototype.html`.
 User research and experiment contracts: `docs/user_research_kit.md`, `docs/strategy_map.md`, `docs/experiment_design.md`, and `data/sample/usage_diary_template.csv`.
 PM case pack: `data/sample/pm_case_pack.json`, `docs/sql-pm-case-pack.md`, and `output/pm_case_pack_report.md`.
+Product decision readouts: `docs/product-decision-readouts.md`, `scripts/validate_product_decision_readouts.py`, and `output/product_decision_readouts_report.md` turn all six cases into a consistent interview readout with trade-offs, metric contracts, guardrails, instrumentation, failure conditions, and next validation.
 SQL practice log: `data/sample/sql_practice_log.csv`, `docs/sql-practice-log.md`, and `output/sql_practice_log_report.md`.
 SQL practice cockpit: `app/sql_practice_cockpit.html`, `scripts/render_sql_practice_cockpit.py`, `scripts/validate_sql_practice_cockpit.py`, and `output/sql_practice_cockpit_report.md`.
 14-day usage diary workspace: `app/usage_diary_workspace.html`, `scripts/render_usage_diary_workspace.py`, `scripts/validate_usage_diary_workspace.py`, and `output/usage_diary_workspace_report.md` provide a local-only interface for the existing 14-day task template.
@@ -44,6 +45,7 @@ py -3 scripts/validate_usage_diary_workspace.py --html app/usage_diary_workspace
 `docs/sql_submission_protocol.md` and `output/drill_coverage.md` keep the candidate's independent SQL practice separate from the small reference-answer set.
 `output/experiment_readiness.md` applies the sample-size and guardrail contract before any variant is described as a winner.
 `docs/sql-pm-case-pack.md` turns six SQL observations into separate hypotheses, decisions, metric contracts, and evidence links; the cases remain synthetic/public-sample practice until the candidate adds verified evidence.
+`docs/product-decision-readouts.md` is the presentation layer for those six cases. It keeps the problem-to-decision chain explicit and labels every conclusion as public sample or synthetic demo data until a dated, source-linked, human-reviewed artifact exists.
 `docs/sql-practice-log.md` keeps independent SQL practice separate from reference answers and requires a personal observation/decision before a row can be marked `CHECKED`.
 `output/sql_practice_cockpit.html` is a static, local-first practice surface. It can save drafts in browser storage and download a candidate SQL file, but it does not load reference SQL or change the practice log. Use the existing checker from PowerShell after downloading a candidate file.
 `app/usage_diary_workspace.html` keeps the 14 daily tasks and formal statuses read-only while saving observation drafts in browser storage. It cannot mark usage complete, infer retention, or update a resume.
